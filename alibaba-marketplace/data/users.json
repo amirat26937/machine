@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "u_admin",
+    "email": "admin@local",
+    "password": "$2b$12$abcdefghijklmnopqrstuv",
+    "role": "admin",
+    "companyName": "Platform",
+    "createdAt": "2025-11-18T00:00:00.000Z"
+  },
+  {
+    "_id": "u_supplier",
+    "email": "supplier@local",
+    "password": "$2b$12$abcdefghijklmnopqrstuv",
+    "role": "supplier",
+    "companyName": "ACME Supplies",
+    "createdAt": "2025-11-18T00:00:00.000Z"
+  },
+  {
+    "_id": "u_buyer",
+    "email": "buyer@local",
+    "password": "$2b$12$abcdefghijklmnopqrstuv",
+    "role": "buyer",
+    "companyName": "Buyer Co",
+    "createdAt": "2025-11-18T00:00:00.000Z"
+  },
+  {
+    "_id": "mi4fhiyi7s417zvl9nm",
+    "email": "supplier@example.local",
+    "password": "$2b$12$uc/pZUGoPQA7daIq7ygHfOHsvu230TFMJ87awquMmET1IcXODfPIm",
+    "role": "supplier",
+    "companyName": "ACME Supplies",
+    "createdAt": "2025-11-18T10:26:08.826Z"
+  },
+  {
+    "_id": "mi4fhj8qjyuqtbll64f",
+    "email": "admin@example.local",
+    "password": "$2b$12$KyqmhsWq46cBoB7LesO5ke7ZVGtn.SOJAIVyqhosH3KTMWMfdKkaG",
+    "role": "admin",
+    "companyName": "Platform",
+    "createdAt": "2025-11-18T10:26:09.194Z"
+  }
+]

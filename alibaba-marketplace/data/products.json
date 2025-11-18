@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "p_widget",
+    "name": "Test Widget",
+    "price": 19.99,
+    "moq": 100,
+    "description": "A versatile test widget",
+    "category": "Widgets",
+    "supplierId": "u_supplier",
+    "images": [
+      "/uploads/placeholder-300.png"
+    ],
+    "status": "approved",
+    "createdAt": "2025-11-18T00:00:00.000Z"
+  },
+  {
+    "_id": "p_gadget",
+    "name": "Sample Gadget",
+    "price": 49.5,
+    "moq": 50,
+    "description": "Quality gadget from ACME",
+    "category": "Gadgets",
+    "supplierId": "u_supplier",
+    "images": [
+      "/uploads/placeholder-300.png"
+    ],
+    "status": "approved",
+    "createdAt": "2025-11-17T00:00:00.000Z"
+  },
+  {
+    "_id": "mi4fs19pd7tmaimxsnh",
+    "name": "Test Widget",
+    "price": 19.99,
+    "moq": 100,
+    "description": "An example widget",
+    "category": "Widgets",
+    "supplierId": "mi4fhiyi7s417zvl9nm",
+    "images": [],
+    "status": "approved",
+    "createdAt": "2025-11-18T10:34:19.117Z"
+  }
+]

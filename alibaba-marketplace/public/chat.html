@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chat - Marketplace B2B</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container" style="max-width:900px;margin:20px auto">
+    <h2>Messages</h2>
+    <div style="display:flex;gap:12px">
+      <div style="width:260px">
+        <div id="threads"></div>
+      </div>
+      <div style="flex:1">
+        <div id="messages" style="height:400px;overflow:auto;border:1px solid #e5e7eb;padding:12px;border-radius:6px;background:white"></div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <input id="msgInput" placeholder="Type a message" style="flex:1;padding:8px">
+          <button id="sendBtn" class="btn">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- Socket.IO CDN (client). If you prefer local client, install socket.io-client and serve it. -->
+<script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+<script src="/js/socket.js"></script>
+<script>
+const API = window.location.origin + '/api';
+const token = localStorage.getItem('token');
+if (!token) { alert('Please login first'); location.href='/login.html'; }
+let currentThread = null;
+
+const realtime = window.RealtimeChat && window.RealtimeChat.connect(token);
+if (realtime && realtime.connected) {
+  realtime.on('message', (data) => {
+    if (data && data.threadId === currentThread) {
+      appendMessage(data.message);
+    }
+  });
+}
+
+function appendMessage(m){
+  const container = document.getElementById('messages');
+  const el = document.createElement('div');
+  el.innerHTML = `<strong>${m.from}</strong>: ${m.text} <span class="muted" style="font-size:12px">${new Date(m.createdAt).toLocaleString()}</span>`;
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+}
+
+async function fetchThreads(){
+  const res = await fetch(API + '/chat/threads',{headers:{'Authorization':'Bearer '+token}});
+  const data = await res.json();
+  const container = document.getElementById('threads');
+  container.innerHTML = data.map(t=>`<div class="pill" data-id="${t.id}">Thread ${t.id} - participants: ${t.participants.join(',')}</div>`).join('');
+  container.querySelectorAll('.pill').forEach(el=>el.addEventListener('click',()=>openThread(el.getAttribute('data-id'))));
+}
+
+async function openThread(id){
+  currentThread = id;
+  // join realtime room if available
+  if (realtime && realtime.connected) realtime.join(id);
+  const res = await fetch(API + '/chat/messages/' + id, {headers:{'Authorization':'Bearer '+token}});
+  const msgs = await res.json();
+  const container = document.getElementById('messages');
+  container.innerHTML = '';
+  msgs.forEach(m=>appendMessage(m));
+}
+
+document.getElementById('sendBtn').addEventListener('click', async ()=>{
+  const text = document.getElementById('msgInput').value.trim();
+  if (!text || !currentThread) return alert('Select thread and enter a message');
+  if (realtime && realtime.connected) {
+    realtime.send(currentThread, text);
+    document.getElementById('msgInput').value='';
+    return;
+  }
+  await fetch(API + '/chat/send', {method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}, body: JSON.stringify({threadId: currentThread, text})});
+  document.getElementById('msgInput').value='';
+  openThread(currentThread);
+});
+
+fetchThreads();
+</script>
+</body>
+</html>

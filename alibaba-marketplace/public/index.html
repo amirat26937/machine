@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace B2B</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="brand"><span style="font-size:20px">🏪</span><span>Marketplace B2B</span></div>
+    <div id="auth-links"></div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 style="font-size:28px;margin:0">Trouvez des fournisseurs mondiaux</h1>
+      <p class="muted">Produits, fabricants et fournisseurs vérifiés</p>
+      <div style="max-width:900px;margin:18px auto">
+        <div class="search-row">
+          <input id="search" placeholder="Rechercher produits, fournisseurs, catégories...">
+          <button id="searchBtn" class="btn">Rechercher</button>
+        </div>
+        <div class="top-cats" id="top-cats" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="filters">
+      <div class="pill">Catégorie: <span id="current-cat" class="muted">Tous</span></div>
+      <div class="pill">Trier par: <select id="sort"><option value="new">Nouveautés</option><option value="price_asc">Prix asc</option></select></div>
+    </div>
+
+    <div id="product-grid" class="grid"></div>
+    <div class="pagination" id="pagination"></div>
+  </main>
+
+  <div class="footer">© Marketplace B2B - Prototype</div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
