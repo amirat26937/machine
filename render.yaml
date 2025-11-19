@@ -3,8 +3,10 @@ services:
     name: machine-marketplace
     env: node
     buildCommand: npm install
-    startCommand: node server.js
+    startCommand: node index.js
     plan: free
     envVars:
       - key: NODE_ENV
         value: production
+      - key: PORT
+        value: 10000
